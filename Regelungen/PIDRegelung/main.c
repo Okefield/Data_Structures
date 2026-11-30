@@ -59,14 +59,13 @@ int main() {
     const double gesamtzeit = 3 * 3600;
     int schritte = (int)(gesamtzeit / dt);
 
-    printf("Zeit,Sollwert,Istwert\n");
+    printf("Zeit,Sollwert,Istwert,Stellwert\n");
 
     for (int i = 0; i <= schritte; i++) {
         double zeit = i * dt;
 
         stellwert = pid_berechnen(&regler, sollwert, messwert, dt);
-
-        printf("%.1f,%.2f,%.2f\n", zeit, sollwert, messwert);
+        printf("%.1f,%.2f,%.2f,%.4f\n", zeit, sollwert, messwert, stellwert);
 
         double delta_T = (heizleistung * stellwert - verlust * (messwert - T_umgebung)) * dt;
         messwert += delta_T;

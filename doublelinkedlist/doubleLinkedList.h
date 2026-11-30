@@ -6,20 +6,9 @@
 #define DOUBLELONKEDLIST_DOUBLELINKEDLIST_H
 
 
+typedef struct DoubleLinkedList DoubleLinkedList;
 
-#include <stdint.h>
-
-typedef struct node{
-    double data;
-    struct node* next;
-    struct node* prev;
-}node_t;
-
-typedef struct {
-    node_t* head;
-    node_t* tail;
-    int size;
-} DoubleLinkedList;
+#include "stdint.h"
 
 DoubleLinkedList* createDoubleLinkedList();
 

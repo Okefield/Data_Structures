@@ -27,8 +27,9 @@ void print_menu(uint16_t *option) {
     printf("13  Ein Bit in A pruefen\n");
     printf(" 0  Ende\n");
     printf("Ihre Wahl: ");
-    scanf("%d", option);
+    scanf("%hu", option);
 }
+
 
 void print_status(uint16_t a, uint16_t b) {
     printf("========================================\n");

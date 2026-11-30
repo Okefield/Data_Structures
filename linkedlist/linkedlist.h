@@ -17,9 +17,9 @@ void ll_push(node_t ** head, double value);
 
 int8_t ll_pop(node_t ** head, double *value);
 
-void ll_add(node_t ** head, double value, int position);
+void ll_add(node_t ** head, double value, uint64_t position);
 
-int8_t ll_rm(node_t ** head, uint8_t position);
+int8_t ll_rm(node_t ** head, uint64_t position);
 
 int8_t ll_clear(node_t ** head);
 

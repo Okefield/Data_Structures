@@ -33,58 +33,74 @@ int8_t ll_pop(node_t ** head, double* value) {
     return 0;
 }
 
-void ll_add(node_t ** head, double value, int position) {
-    node_t* newnode = (node_t*) malloc(sizeof(node_t));
+void ll_add(node_t ** head, double value, uint64_t position) {
+    if (head == NULL || position < 0) {
+        return;
+    }
 
     if (position == 0) {
         ll_push(head, value);
-    }else {
-        node_t* temp;
-        if (position > 1) {
-            temp = (*head)->next;
-            for (int i = 0; i < position -1; i++) {
-                temp = temp->next;
-            }
-        }else
-            temp = *head;
-
-        newnode->data = value;
-        newnode->next = temp->next;
-        temp->next = newnode;
-
+        return;
     }
 
+    if (*head == NULL) {
+        return;
+    }
 
+    node_t* temp = *head;
+    for (int i = 0; i < position - 1; i++) {
+        if (temp->next == NULL) {
+            return;
+        }
+        temp = temp->next;
+    }
 
+    node_t* newnode = (node_t*) malloc(sizeof(node_t));
+    if (newnode == NULL) {
+        return;
+    }
+
+    newnode->data = value;
+    newnode->next = temp->next;
+    temp->next = newnode;
 }
 
-int8_t ll_rm(node_t ** head, uint8_t position) {
+int8_t ll_rm(node_t ** head, uint64_t position) {
+    if (head == NULL || *head == NULL || position < 0) {
+        return -1;
+    }
+
     if (position == 0) {
-        ll_pop(head, NULL);
-        return 0;
-    }else {
-        node_t* temp;
-        if (position > 1) {
-            temp = (*head)->next;
-            for (int i = 0; i < position -1; i++) {
-                if (temp->next == NULL) {
-                    return -1;
-                }
-                temp = temp->next;
-            }
-        }else
-            temp = *head;
-
-        node_t* delete = temp->next;
-        temp->next = delete->next;
-        free(delete);
-        return 0;
+        double value = 0.0;
+        return ll_pop(head, &value);
     }
 
+    node_t* temp = *head;
+    for (int i = 0; i < position - 1; i++) {
+        if (temp->next == NULL) {
+            return -1;
+        }
+        temp = temp->next;
+    }
+
+    if (temp->next == NULL) {
+        return -1;
+    }
+
+    node_t* to_delete = temp->next;
+    temp->next = to_delete->next;
+    free(to_delete);
+    return 0;
 }
+
 
 
 int8_t ll_clear(node_t **head) {
+
+    if (head == NULL) {
+        return -1;
+    }
+
     node_t* current = *head;
     node_t* next_node;
 
@@ -94,6 +110,7 @@ int8_t ll_clear(node_t **head) {
         current = next_node;
     }
 
+    *head = NULL;
     return 0;
 }
 

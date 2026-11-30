@@ -7,6 +7,18 @@
 #include <stdint.h>
 #include "doubleLinkedList.h"
 
+typedef struct node{
+    double data;
+    struct node* next;
+    struct node* prev;
+}node_t;
+
+struct DoubleLinkedList{
+    node_t* head;
+    node_t* tail;
+    int size;
+};
+
 DoubleLinkedList* createDoubleLinkedList() {
     DoubleLinkedList* list = (DoubleLinkedList*) malloc(sizeof(DoubleLinkedList));
     list->head = NULL;
